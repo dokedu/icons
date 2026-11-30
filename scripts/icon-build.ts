@@ -1,7 +1,7 @@
 // Writes every output from the icon set in src/. Run it as `mise run icon`.
-//   vue/icons/<name>.vue, vue/index.js: one plain Vue component per icon (IconSearch), for any Vue app
+//   vue/icons/<name>.vue, vue/index.js: one plain Vue component per icon (DIconSearch), for any Vue app
 //   nuxt/components/d-chevron, d-caret: the Nuxt layer's chevrons and carets (its d-icon-* come from vue/icons)
-//   react/icons/<name>.js, react/index.js: one React component per icon (IconSearch)
+//   react/icons/<name>.js, react/index.js: one React component per icon (DIconSearch)
 //   svg/<name>.svg: the raw SVGs
 //   data/manifest.ts, data/svg/<group>.ts: names, groups, aliases, keywords and SVGs for a gallery page
 // Everything is rendered and formatted in a temp folder first, then synced: only files whose content changed are
@@ -99,7 +99,7 @@ for (const icon of iconSet) {
   svgsByGroup.get(group)![iconComponent(icon.name).replace("/", "-")] = svgFile(body)
   count++
 }
-// Named exports for plain Vue: import { IconSearch } from "@dokedu/icons/vue"
+// Named exports for plain Vue: import { DIconSearch } from "@dokedu/icons/vue"
 const sorted = [...iconSet].sort((a, b) => a.name.localeCompare(b.name))
 write(
   join(vueDir, "index.js"),

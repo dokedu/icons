@@ -6,25 +6,25 @@
 
 ```jsonc
 // package.json
-"@dokedu/icons": "github:dokedu/icons#v0.2.3"
+"@dokedu/icons": "github:dokedu/icons#v0.3.0"
 ```
 
 **Vue** (any Vue 3 app with a .vue build step, like Vite):
 
 ```vue
 <script setup>
-import { IconSearch } from "@dokedu/icons/vue"
+import { DIconSearch } from "@dokedu/icons/vue"
 </script>
 
-<template><IconSearch class="size-4" /></template>
+<template><DIconSearch class="size-4" /></template>
 ```
 
 **React**:
 
 ```tsx
-import { IconSearch } from "@dokedu/icons/react"
+import { DIconSearch } from "@dokedu/icons/react"
 
-;<IconSearch className="size-4" />
+export const Search = () => <DIconSearch className="size-4" />
 ```
 
 **Nuxt** (apps on `@dokedu/ui` get this through the kit):
@@ -41,8 +41,8 @@ export default defineNuxtConfig({ extends: ["@dokedu/icons/nuxt"] })
 **SVG**: `@dokedu/icons/svg/search.svg`.
 
 - Icons draw with `currentColor` at 16px. In Nuxt, chevrons and carets are `<d-chevron-*>` and `<d-caret-*>`.
-- Names follow Lucide's object-modifier style (`folder-plus`, `user-circle-check`). In Vue and React they're `Icon` + the
-  name in PascalCase (`IconFolderPlus`).
+- Names follow Lucide's object-modifier style (`folder-plus`, `user-circle-check`). In Vue and React they're `DIcon` + the
+  name in PascalCase (`DIconFolderPlus`), the same name as the Nuxt tag.
 - One package, one entry per platform (`/vue`, `/react`, `/nuxt`, `/svg`). New platforms are added as new entries, so
   existing imports never change.
 

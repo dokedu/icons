@@ -6,7 +6,7 @@
 
 ```jsonc
 // package.json
-"@dokedu/icons": "github:dokedu/icons#v0.2.2"
+"@dokedu/icons": "github:dokedu/icons#v0.2.3"
 ```
 
 **Vue** (any Vue 3 app with a .vue build step, like Vite):
@@ -17,6 +17,14 @@ import { IconSearch } from "@dokedu/icons/vue"
 </script>
 
 <template><IconSearch class="size-4" /></template>
+```
+
+**React**:
+
+```tsx
+import { IconSearch } from "@dokedu/icons/react"
+
+;<IconSearch className="size-4" />
 ```
 
 **Nuxt** (apps on `@dokedu/ui` get this through the kit):
@@ -33,16 +41,16 @@ export default defineNuxtConfig({ extends: ["@dokedu/icons/nuxt"] })
 **SVG**: `@dokedu/icons/svg/search.svg`.
 
 - Icons draw with `currentColor` at 16px. In Nuxt, chevrons and carets are `<d-chevron-*>` and `<d-caret-*>`.
-- Names follow Lucide's object-modifier style (`folder-plus`, `user-circle-check`). In Vue they're `Icon` + the name
-  in PascalCase (`IconFolderPlus`).
-- One package, one entry per platform (`/vue`, `/nuxt`, `/svg`). New platforms (React) are added as new entries, so
+- Names follow Lucide's object-modifier style (`folder-plus`, `user-circle-check`). In Vue and React they're `Icon` + the
+  name in PascalCase (`IconFolderPlus`).
+- One package, one entry per platform (`/vue`, `/react`, `/nuxt`, `/svg`). New platforms are added as new entries, so
   existing imports never change.
 
 ## Work on the set
 
 - `src/`: the engine (`engine.ts`, `kit.ts`), one file per topic, `rules.md` for how icons are drawn, plus
   `categories.ts` (groups) and `keywords.ts` (search words).
-- `mise run icon` writes `vue/`, `nuxt/components/`, `svg/` and `data/` (manifest and SVGs for a gallery). Never
+- `mise run icon` writes `vue/`, `react/`, `nuxt/components/`, `svg/` and `data/` (manifest and SVGs for a gallery). Never
   edit those by hand.
 - `mise run icon:check` checks the rules that can be measured. Keep it at 0 errors.
 - Releases are git tags (`v0.2.2`). Versions stay on 0.x, never 1.0: a breaking change (renamed or removed icon) bumps

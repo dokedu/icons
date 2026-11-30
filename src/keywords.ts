@@ -1067,6 +1067,7 @@ export const iconKeywords: Record<string, string[]> = {
   "indian-rupee": ["inr", "money", "currency", "india", "price", "cash"],
   infinity: ["unlimited", "forever", "endless", "loop", "eternal", "math", "infinite"],
   info: ["information", "details", "about", "help", "tooltip"],
+  "info-mark": ["information", "about", "details", "help", "hint", "note"],
   "input-search": ["find", "field", "lookup", "search bar", "query", "form"],
   "insert-above": ["add row", "before", "prepend", "top", "new line", "layout"],
   "insert-below": ["add row", "after", "append", "bottom", "new line", "layout"],

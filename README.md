@@ -6,7 +6,7 @@
 
 ```jsonc
 // package.json
-"@dokedu/icons": "github:dokedu/icons#v0.3.0"
+"@dokedu/icons": "github:dokedu/icons#v0.3.1"
 ```
 
 **Vue** (any Vue 3 app with a .vue build step, like Vite):

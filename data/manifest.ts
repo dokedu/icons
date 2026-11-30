@@ -4944,6 +4944,12 @@ export const iconManifest: {
     keywords: ["warning", "alert", "important", "attention", "error", "bang"],
   },
   {
+    tag: "d-icon-info-mark",
+    name: "info-mark",
+    category: "Interface",
+    keywords: ["information", "about", "details", "help", "hint", "note"],
+  },
+  {
     tag: "d-icon-question-mark",
     name: "question-mark",
     category: "Interface",

@@ -1,6 +1,6 @@
 {
   "name": "@dokedu/icons",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Dokedu's icon set: 2,000+ line icons on a 16px grid, drawn in code. React and Vue components, a Nuxt layer and raw SVGs",
   "license": "MIT",

@@ -840,6 +840,8 @@ const drafts: IconDraft[] = [
     ],
   },
   { name: "exclamation-mark", shapes: [line([8, 2.75], [8, 9.5]), markDot(8, 13)] },
+  // exclamation-mark turned over: the dot on top, the stem below
+  { name: "info-mark", shapes: [markDot(8, 3), line([8, 6.5], [8, 13.25])] },
   {
     name: "question-mark",
     shapes: [

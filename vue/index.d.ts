@@ -1051,6 +1051,7 @@ export declare const DIconIncognito: DefineComponent
 export declare const DIconIndianRupee: DefineComponent
 export declare const DIconInfinity: DefineComponent
 export declare const DIconInfo: DefineComponent
+export declare const DIconInfoMark: DefineComponent
 export declare const DIconInputSearch: DefineComponent
 export declare const DIconInsertAbove: DefineComponent
 export declare const DIconInsertBelow: DefineComponent

@@ -1053,6 +1053,7 @@ export declare const DIconIncognito: Icon
 export declare const DIconIndianRupee: Icon
 export declare const DIconInfinity: Icon
 export declare const DIconInfo: Icon
+export declare const DIconInfoMark: Icon
 export declare const DIconInputSearch: Icon
 export declare const DIconInsertAbove: Icon
 export declare const DIconInsertBelow: Icon

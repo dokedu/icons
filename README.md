@@ -1,6 +1,7 @@
 # Dokedu Icons
 
-2,000+ line icons on a 16px grid with a 1.25 stroke, drawn in code and shipped as Vue components through a Nuxt layer.
+2,000+ line icons on a 16px grid with a 1.25 stroke, drawn in code. Use them as React or Vue components, through a
+Nuxt layer, or as plain SVGs.
 
 ## Use
 

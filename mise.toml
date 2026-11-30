@@ -1,0 +1,20 @@
+[tools]
+node = "26.12.1"
+pnpm = "12.15.0"
+
+[tasks.icon]
+description = "Write app/components and data/ from the icon set in src/"
+run = "node scripts/icon-build.ts"
+
+[tasks."icon:check"]
+description = "Check the icon set against the rules that can be measured (src/rules.md)"
+run = "node scripts/icon-check.ts"
+
+[tasks.fmt]
+run = "pnpm exec oxfmt"
+
+[tasks.lint]
+run = "pnpm exec oxlint"
+
+[tasks.typecheck]
+run = "pnpm exec tsc --noEmit"

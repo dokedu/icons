@@ -1,0 +1,42 @@
+{
+  "name": "@dokedu/icons",
+  "version": "0.2.2",
+  "private": true,
+  "description": "Dokedu's icon set: 2,000+ line icons on a 16px grid, drawn in code. Plain Vue components, a Nuxt layer and raw SVGs",
+  "license": "MIT",
+  "files": [
+    "vue",
+    "nuxt",
+    "svg",
+    "data",
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    "./vue": {
+      "types": "./vue/index.d.ts",
+      "default": "./vue/index.js"
+    },
+    "./vue/*": "./vue/icons/*.vue",
+    "./nuxt": "./nuxt/nuxt.config.ts",
+    "./svg/*": "./svg/*",
+    "./manifest": "./data/manifest.ts",
+    "./categories": "./src/categories.ts",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "oxfmt": "0.75.0",
+    "oxlint": "1.90.0",
+    "typescript": "7.1.0-beta"
+  },
+  "peerDependencies": {
+    "nuxt": ">=4.6.0",
+    "vue": ">=3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "nuxt": {
+      "optional": true
+    }
+  }
+}

@@ -1,9 +1,14 @@
 {
   "name": "@dokedu/icons",
-  "version": "0.3.1",
-  "private": true,
+  "version": "0.3.2",
   "description": "Dokedu's icon set: 2,000+ line icons on a 16px grid, drawn in code. React and Vue components, a Nuxt layer and raw SVGs",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dokedu/icons.git"
+  },
+  "homepage": "https://github.com/dokedu/icons#readme",
+  "bugs": "https://github.com/dokedu/icons/issues",
   "files": [
     "vue",
     "react",
@@ -29,6 +34,12 @@
     "./manifest": "./data/manifest.ts",
     "./categories": "./src/categories.ts",
     "./package.json": "./package.json"
+  },
+  "scripts": {
+    "prepublishOnly": "node scripts/check-version.ts"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

@@ -4,9 +4,8 @@
 
 ## Use
 
-```jsonc
-// package.json
-"@dokedu/icons": "github:dokedu/icons#v0.3.1"
+```sh
+pnpm add @dokedu/icons
 ```
 
 **Vue** (any Vue 3 app with a .vue build step, like Vite):
@@ -53,8 +52,12 @@ export default defineNuxtConfig({ extends: ["@dokedu/icons/nuxt"] })
 - `mise run icon` writes `vue/`, `react/`, `nuxt/components/`, `svg/` and `data/` (manifest and SVGs for a gallery). Never
   edit those by hand.
 - `mise run icon:check` checks the rules that can be measured. Keep it at 0 errors.
-- Every version is a GitHub Release (`gh release create v0.2.3`), installed by its tag. Versions stay on 0.x, never 1.0: a breaking change (renamed or removed icon) bumps
-  the minor, everything else the patch. Generated files are committed, since git installs don't run a build.
+- Versions stay on 0.x, never 1.0: a breaking change (renamed or removed icon) bumps the minor, everything else the
+  patch. `scripts/check-version.ts` blocks any other version from being published.
+- To release, bump `version` in `package.json`, commit, then `gh release create v0.x.y`. The
+  [publish workflow](.github/workflows/publish.yml) checks the version and the generated files, then publishes to npm
+  with trusted publishing (OIDC, no stored tokens) and provenance. Generated files are committed and there's no build
+  step.
 
 ## License
 

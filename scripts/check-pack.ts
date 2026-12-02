@@ -16,7 +16,9 @@ const expected = new Set([
   "package.json",
   "README.md",
   "LICENSE",
-  ...run("git", ["ls-files", "-z", "--", ...files]).split("\0").filter(Boolean),
+  ...run("git", ["ls-files", "-z", "--", ...files])
+    .split("\0")
+    .filter(Boolean),
 ])
 
 const extra = [...packed].filter((path) => !expected.has(path))

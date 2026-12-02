@@ -57,7 +57,8 @@ export default defineNuxtConfig({ extends: ["@dokedu/icons/nuxt"] })
 - To release, bump `version` in `package.json`, commit, then `gh release create v0.x.y`. The
   [publish workflow](.github/workflows/publish.yml) checks the version and the generated files, then publishes to npm
   with trusted publishing (OIDC, no stored tokens) and provenance. Generated files are committed and there's no build
-  step.
+  step. `scripts/check-pack.ts` fails the publish unless the tarball holds exactly the git-tracked files listed in
+  `package.json` `files`, so nothing untracked or hidden (`.env`, `.npmrc`) can be published.
 
 ## License
 

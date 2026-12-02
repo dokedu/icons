@@ -1,0 +1,56 @@
+name: Publish
+
+# Publishes @dokedu/icons to npm when a GitHub Release is published (gh release create v0.x.y). Uses npm trusted
+# publishing (OIDC): no npm token is stored anywhere, and every version gets a provenance attestation. The trusted
+# publisher on npmjs.com is bound to this file name and the "npm" environment, so keep both in sync.
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.12.1
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Check the version is 0.x.y and matches the tag
+        run: node scripts/check-version.ts "$GITHUB_REF_NAME"
+
+      - name: Check generated files are up to date
+        run: |
+          node scripts/icon-build.ts
+          if [[ -n "$(git status --porcelain --untracked-files=all)" ]]; then
+            echo "Generated files are stale. Run 'mise run icon' and commit the result."
+            git status --short
+            exit 1
+          fi
+
+      - name: Check the icon rules
+        run: node scripts/icon-check.ts
+
+      - name: Publish
+        run: npm publish

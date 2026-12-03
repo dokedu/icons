@@ -6,5 +6,6 @@
   },
   "env": {
     "builtin": true
-  }
+  },
+  "ignorePatterns": ["site/.nuxt", "site/.nuxt-dev", "site/.output", "site/dist"]
 }

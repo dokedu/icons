@@ -52,6 +52,10 @@ export default defineNuxtConfig({ extends: ["@dokedu/icons/nuxt"] })
 - `mise run icon` writes `vue/`, `react/`, `nuxt/components/`, `svg/` and `data/` (manifest and SVGs for a gallery). Never
   edit those by hand.
 - `mise run icon:check` checks the rules that can be measured. Keep it at 0 errors.
+- `site/` is the icons site, built on the Dokedu UI kit from this repo's icons. `mise run site:dev` runs it on
+  localhost:3300, `mise run site:build` writes static files to `site/.output/public`.
+- Atlasflow project `dokedu-icons` builds the root `Dockerfile` from `main`. It serves the static site under
+  `/icons/` on port 3000. `dokedu/website` proxies `https://dokedu.com/icons/` to its stable Atlasflow domain.
 - Versions stay on 0.x, never 1.0: a breaking change (renamed or removed icon) bumps the minor, everything else the
   patch. `scripts/check-version.ts` blocks any other version from being published.
 - To release, bump `version` in `package.json`, commit, then `gh release create v0.x.y`. The

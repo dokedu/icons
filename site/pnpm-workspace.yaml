@@ -1,0 +1,12 @@
+# Its own project, not part of the package's workspace: the publish workflow installs the package alone, and the site
+# needs @dokedu/ui from GitHub
+
+allowBuilds:
+  esbuild: true
+
+# The site shows this repo's icons, not the release @dokedu/ui was built against
+minimumReleaseAgeExclude:
+  - "@dokedu/ui@2.0.0"
+
+overrides:
+  "@dokedu/icons": "link:.."

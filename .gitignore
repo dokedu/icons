@@ -13,3 +13,4 @@ tmp
 *.key
 *.heapsnapshot
 .nuxt-dev
+dist

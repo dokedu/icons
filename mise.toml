@@ -18,3 +18,17 @@ run = "pnpm exec oxlint"
 
 [tasks.typecheck]
 run = "pnpm exec tsc --noEmit"
+
+[tasks."site:dev"]
+description = "The icons site on localhost:3300"
+dir = "site"
+run = "pnpm exec nuxt dev --port 3300"
+
+[tasks."site:build"]
+description = "Build the icons site as static files into site/.output/public"
+dir = "site"
+run = "pnpm exec nuxt generate"
+
+[tasks."site:typecheck"]
+dir = "site"
+run = "pnpm exec nuxt prepare && pnpm exec tsc -b --runExternalCode"

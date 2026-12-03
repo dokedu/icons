@@ -15,7 +15,13 @@ export default defineNuxtConfig({
         { name: "description", content: "2,000+ line icons on a 16px grid, drawn in code. Free and open source." },
       ],
       // The Dokedu mark; the SVG switches to white in a dark browser theme
-      link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+      link: [
+        {
+          rel: "icon",
+          type: "image/svg+xml",
+          href: `${process.env.NUXT_APP_BASE_URL || "/"}favicon.svg`,
+        },
+      ],
     },
   },
   typescript: {

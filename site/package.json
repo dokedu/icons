@@ -1,0 +1,23 @@
+{
+  "name": "@dokedu/icons-site",
+  "private": true,
+  "description": "The icons site: browse, search and copy every icon in the set",
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@dokedu/icons": "link:..",
+    "@dokedu/ui": "^2.0.0",
+    "nuxt": "4.6.3",
+    "vue": "3.5.44",
+    "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@vue/content-mapper": "4.0.0-alpha.0",
+    "typescript": "7.1.0-beta"
+  }
+}

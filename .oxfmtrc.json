@@ -3,5 +3,5 @@
   "semi": false,
   "printWidth": 120,
   "sortImports": true,
-  "ignorePatterns": ["pnpm-lock.yaml"]
+  "ignorePatterns": ["pnpm-lock.yaml", "site/.nuxt", "site/.nuxt-dev", "site/.output", "site/dist"]
 }

@@ -244,7 +244,7 @@ function close(event?: FocusEvent) {
 <template>
   <div class="flex flex-col">
     <!-- The header: what it is and how to get it on the left, one icon drawn large on its grid on the right -->
-    <section class="flex items-center gap-12 py-12 sm:py-16">
+    <section class="flex items-center gap-12 overflow-hidden px-6 pt-24 pb-20 md:pt-32 lg:px-10">
       <div class="flex flex-col gap-6">
         <!-- The release in an accent chip, then what's in it, each fact with its own icon from the set -->
         <p
@@ -259,7 +259,9 @@ function close(event?: FocusEvent) {
           <span class="h-3.5 w-px bg-(--border-color-neutral)" aria-hidden="true" />
           <span class="flex items-center gap-1.5">Vue, React, Nuxt</span>
         </p>
-        <h1 class="max-w-lg text-3xl font-semibold tracking-tight text-balance text-neutral-strong sm:text-4xl">
+        <h1
+          class="max-w-lg text-[28px]/[1.2] font-medium tracking-tight text-pretty text-neutral-strong sm:text-[36px]/[1.2]"
+        >
           Line icons on a 16px grid, drawn in code.
         </h1>
         <!-- Pulled left by the ghost buttons' padding, so their content lines up with the headline -->
@@ -285,9 +287,9 @@ function close(event?: FocusEvent) {
     </section>
 
     <!-- A band across the window: search and group filter stay at the top while the grid scrolls under them -->
-    <div ref="bar" class="sticky top-0 z-10 mx-[calc(50%-50vw)] border-y border-neutral-subtle bg-layer-0">
-      <!-- Spans the window; the content lines up with the page column -->
-      <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:px-6">
+    <div ref="bar" class="sticky top-0 z-20 mx-[calc(50%-50vw)] border-y border-neutral-subtle bg-layer-0 lg:px-16">
+      <!-- Spans the window; the content lines up with the ruled column -->
+      <div class="mx-auto flex max-w-screen-xl items-center gap-2 px-6 py-3 lg:px-10">
         <div class="min-w-0 flex-1">
           <d-input v-model="query" v-bind="{ type: 'search', placeholder: 'Search icons…' }" aria-label="Search icons">
             <template #leading><d-icon-search /></template>
@@ -299,20 +301,26 @@ function close(event?: FocusEvent) {
       </div>
     </div>
 
-    <d-empty-state v-if="!shown.length" class="py-24" title="No icons found" description="Try another name.">
+    <d-empty-state v-if="!shown.length" class="px-6 py-24" title="No icons found" description="Try another name.">
       <template #icon><d-icon-search /></template>
     </d-empty-state>
-    <div v-else ref="grid" class="flex flex-col gap-8 pt-6" @pointerleave="close()" @focusout="close">
+    <div
+      v-else
+      ref="grid"
+      class="flex flex-col gap-10 px-6 pt-10 pb-16 lg:px-10"
+      @pointerleave="close()"
+      @focusout="close"
+    >
       <section
         v-for="section in sections"
         :key="section.id"
-        class="flex flex-col gap-2"
+        class="flex flex-col gap-3"
         @pointerover="hover"
         @focusin="focus"
       >
-        <h2 :id="section.id" class="scroll-mt-20 text-sm font-medium text-neutral-strong select-none">
+        <h2 :id="section.id" class="scroll-mt-20 font-mono text-xs text-neutral-weak uppercase select-none">
           {{ section.title }}
-          <span class="ml-1 font-normal text-neutral-weak tabular-nums">{{ section.icons.length }}</span>
+          <span class="ml-1 tabular-nums">{{ section.icons.length }}</span>
         </h2>
         <div
           class="grid grid-cols-[repeat(auto-fill,3.5rem)] justify-between gap-1 [&>*]:size-14 [&>*]:[contain-intrinsic-size:3.5rem_3.5rem] [&>*]:[content-visibility:auto]"

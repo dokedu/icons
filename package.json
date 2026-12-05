@@ -1,6 +1,6 @@
 {
   "name": "@dokedu/icons",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Dokedu's icon set: 2,000+ line icons on a 16px grid, drawn in code. React and Vue components, a Nuxt layer and raw SVGs",
   "homepage": "https://github.com/dokedu/icons#readme",
   "bugs": "https://github.com/dokedu/icons/issues",

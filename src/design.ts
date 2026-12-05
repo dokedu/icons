@@ -461,7 +461,7 @@ export const designIcons: IconDraft[] = [
   {
     name: "pen-tool",
     shapes: [
-      { ...line([8, 1.75], [12.5, 7], [10.5, 11.25], [5.5, 11.25], [3.5, 7]), closed: true, radius: 0.75, radii: [0] },
+      { ...line([8, 1.75], [13, 7], [10.75, 11.25], [5.25, 11.25], [3, 7]), closed: true, radius: 0.75, radii: [0] },
       line([8, 1.75], [8, 5.75]),
       { type: "circle", cx: 8, cy: 7, r: 1.25 },
       line([5.5, 14.25], [10.5, 14.25]),

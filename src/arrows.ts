@@ -1074,7 +1074,10 @@ export const arrowsIcons: IconDraft[] = [
   },
 
   // Cursors and navigation
-  { name: "mouse-pointer-2", shapes: nudge([cursor], 1, 1) },
+  {
+    name: "mouse-pointer-2",
+    shapes: [{ type: "line", points: [[2.75, 2.75], [14.25, 6.85], [9.05, 9.05], [6.85, 14.25]], closed: true, radius: 1, radii: [0.8] }],
+  },
   // The classic system cursor: an upright arrow, straight left edge, 45° right edge, and a short slanted tail, one
   // outline. mouse-pointer-2 is the arrowhead alone.
   { name: "mouse-pointer", shapes: nudge([classicCursor], 0.75, 0) },

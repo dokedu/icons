@@ -4,8 +4,14 @@ import { iconManifest } from "@dokedu/icons/manifest"
 import { version } from "@dokedu/icons/package.json"
 import type { Component } from "vue"
 
+import { DIconCheck, DIconCopy } from "#components"
+
 // The header's construction drawing reads the icon's real SVG
 import heroSvg from "../../../svg/badge-check.svg?raw"
+
+// The install line in the header, with a short "copied" state
+const install = "npm install @dokedu/icons"
+const { copy, copied } = useClipboard({ copiedDuring: 1500 })
 
 // Thousands of icons: a tile stays an empty box of fixed size until it comes within a screen of the viewport, then renders for good. Icon modules preload a few rows further ahead, so a fast scroll finds them ready.
 const iconLoaders = import.meta.glob<Component>("../../../vue/icons/*.vue", {
@@ -262,17 +268,38 @@ function close(event?: FocusEvent) {
         <h1 class="max-w-lg text-3xl font-semibold tracking-tight text-balance text-neutral-strong sm:text-4xl">
           Line icons on a 16px grid, drawn in code.
         </h1>
-        <!-- Pulled left by the ghost buttons' padding, so their content lines up with the headline -->
-        <div class="mt-4 -ml-2 flex items-center gap-2">
-          <d-button
-            variant="ghost"
-            to="https://github.com/dokedu/icons"
-            v-bind="{ target: '_blank', rel: 'noopener noreferrer' }"
-          >
+        <!-- One line to install: the command, then copy. Same height as the buttons below -->
+        <div class="flex h-8 w-fit items-center gap-3 rounded-lg pr-1 pl-3 font-mono text-[0.8125rem] material-default">
+          <span class="text-neutral-strong"><span class="text-neutral-weak select-none">$ </span>{{ install }}</span>
+          <!-- Square, inset 4px on all three sides, its corners concentric with the pill's; d-hover gives the kit's
+               hover and press -->
+          <d-hover radius="rounded">
+            <button
+              type="button"
+              class="grid size-6 place-items-center text-neutral-subtle hover:text-neutral-strong"
+              :aria-label="copied ? 'Copied' : 'Copy install command'"
+              @click="copy(install)"
+            >
+              <!-- The icons swap by shrinking and fading out, then growing and fading in -->
+              <Transition
+                mode="out-in"
+                enter-active-class="transition duration-150 ease-out motion-reduce:transition-none"
+                leave-active-class="transition duration-100 ease-in motion-reduce:transition-none"
+                enter-from-class="scale-50 opacity-0"
+                leave-to-class="scale-50 opacity-0"
+              >
+                <component :is="copied ? DIconCheck : DIconCopy" :key="copied ? 'check' : 'copy'" class="size-3.5" />
+              </Transition>
+            </button>
+          </d-hover>
+        </div>
+        <!-- Outlined, on the same left edge as the install line above -->
+        <div class="-mt-3 flex items-center gap-2">
+          <d-button to="https://github.com/dokedu/icons" v-bind="{ target: '_blank', rel: 'noopener noreferrer' }">
             <template #leading><site-github-mark /></template>
             GitHub
           </d-button>
-          <d-button variant="ghost" :disabled="zipping" @click="downloadAll">
+          <d-button :disabled="zipping" @click="downloadAll">
             <template #leading><d-icon-download /></template>
             Download all
           </d-button>
